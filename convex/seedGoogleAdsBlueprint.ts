@@ -65,7 +65,7 @@ export default mutation({
         },
         tokenEndpointAuth: "body",
       }),
-      baseUrl: "https://googleads.googleapis.com/v16",
+      baseUrl: "https://googleads.googleapis.com/v26",
       defaultHeaders: JSON.stringify({
         Accept: "application/json",
         "Content-Type": "application/json",
@@ -1400,11 +1400,11 @@ export default mutation({
           },
         }),
         aiUsageHint:
-          "Get YouTube/Video ad performance. Example: SELECT video.id, video.title, video.duration_millis, metrics.impressions, metrics.video_views, metrics.clicks FROM video WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.video_views DESC LIMIT 50",
+          "Get YouTube/Video ad performance. Example: SELECT video.id, video.title, video.duration_millis, metrics.impressions, metrics.video_trueview_views, metrics.clicks FROM video WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.video_trueview_views DESC LIMIT 50",
         exampleArgs: JSON.stringify({
           customer_id: "1234567890",
           query:
-            "SELECT video.id, video.title, video.duration_millis, metrics.impressions, metrics.video_views, metrics.clicks FROM video WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.video_views DESC LIMIT 50",
+            "SELECT video.id, video.title, video.duration_millis, metrics.impressions, metrics.video_trueview_views, metrics.clicks FROM video WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.video_trueview_views DESC LIMIT 50",
         }),
       },
       {

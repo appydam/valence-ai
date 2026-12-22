@@ -52,9 +52,15 @@ export const testDirect = action({
       }
     } catch {}
 
+    const headers: Record<string, string> = {
+      ...defaultHeaders,
+      "Authorization": `Bearer ${accessToken}`,
+      "developer-token": developerToken || defaultHeaders["developer-token"] || "",
+    };
+
     // Make direct API call
     // Test multiple API versions to find which works
-    const versions = ["v19", "v18", "v17", "v16"];
+    const versions = ["v26", "v25", "v24", "v23"];
     const results: Array<{version: string, status: number, body: string}> = [];
 
     for (const ver of versions) {
@@ -70,11 +76,6 @@ export const testDirect = action({
     }
 
     const url = `${blueprint.baseUrl}/customers:listAccessibleCustomers`;
-    const headers: Record<string, string> = {
-      ...defaultHeaders,
-      "Authorization": `Bearer ${accessToken}`,
-      "developer-token": developerToken || defaultHeaders["developer-token"] || "",
-    };
 
     try {
       const resp = await fetch(url, { method: "GET", headers });
