@@ -47,20 +47,20 @@ export default mutation({
       "developer-token": developerToken,
     });
 
-    // Update to latest active API version (v19)
+    // Update to latest active API version (v26)
     await ctx.db.patch(blueprint._id, {
       authConfig: newAuthConfig,
       defaultHeaders: newDefaultHeaders,
-      baseUrl: "https://googleads.googleapis.com/v19",
+      baseUrl: "https://googleads.googleapis.com/v26",
       updatedAt: Date.now(),
     });
 
     return {
-      message: "✅ Google Ads blueprint fully fixed: client ID, developer-token header, and API v19",
+      message: "✅ Google Ads blueprint fully fixed: client ID, developer-token header, and API v26",
       blueprintId: blueprint._id,
       clientId,
       developerTokenSet: true,
-      baseUrl: "https://googleads.googleapis.com/v19",
+      baseUrl: "https://googleads.googleapis.com/v26",
     };
   },
 });

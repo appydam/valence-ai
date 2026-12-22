@@ -83,7 +83,7 @@ export function AdFatigueDetector() {
       // Fetch Google Ads data
       if (googleConnected) {
         const gaqlResult = await execute("google-ads", "search_campaigns", {
-          query: `SELECT campaign.name, campaign.id, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_frequency, campaign.start_date FROM campaign WHERE campaign.status = 'ENABLED' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.impressions DESC LIMIT 50`,
+          query: `SELECT campaign.name, campaign.id, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_impression_frequency_per_user, campaign.start_date_time FROM campaign WHERE campaign.status = 'ENABLED' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.impressions DESC LIMIT 50`,
         });
 
         if (gaqlResult.success && gaqlResult.result?.results) {
@@ -93,8 +93,8 @@ export function AdFatigueDetector() {
             const id = `google-${row.campaign?.id ?? Math.random()}`;
             const impressions = Number(row.metrics?.impressions ?? 0);
             const ctr = Number(row.metrics?.ctr ?? 0) * 100;
-            const frequency = Number(row.metrics?.averageFrequency ?? row.metrics?.average_frequency ?? 2);
-            const startDate = row.campaign?.startDate ?? row.campaign?.start_date;
+            const frequency = Number(row.metrics?.averageImpressionFrequencyPerUser ?? 2);
+            const startDate = row.campaign?.startDateTime;
             const daysRunning = startDate
               ? Math.floor((Date.now() - new Date(startDate).getTime()) / (1000 * 60 * 60 * 24))
               : 14;
